@@ -1,0 +1,15 @@
+# Normalize line endings: store text as LF in the repository and check out as LF,
+# so shell scripts and Dockerfiles behave the same on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary files: never touch line endings, never diff as text
+*.pdf  binary
+*.docx binary
+*.xlsx binary
+*.png  binary
+*.jpg  binary
