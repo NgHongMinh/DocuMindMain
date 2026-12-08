@@ -1,5 +1,3 @@
-"""Smoke test: the package is installed and importable."""
-
 import re
 
 import documind
