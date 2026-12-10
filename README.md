@@ -21,6 +21,8 @@ answers, extract structured data and classify documents.
 | Area | Choice |
 |---|---|
 | Language | Python 3.12 |
+| Web framework | [FastAPI](https://fastapi.tiangolo.com/) on [Uvicorn](https://www.uvicorn.org/) |
+| Configuration | [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) (environment variables / `.env`) |
 | Package & environment management | [uv](https://docs.astral.sh/uv/) |
 | Linting & formatting | [Ruff](https://docs.astral.sh/ruff/) |
 | Type checking | [mypy](https://mypy-lang.org/) (strict mode) |
@@ -46,10 +48,20 @@ uv sync                  # creates .venv and installs all dependencies
 cp .env.example .env     # local configuration (never commit .env)
 ```
 
+### Run the API
+
+```bash
+uv run uvicorn documind.main:create_app --factory --reload
+```
+
+Then open <http://localhost:8000/docs> for the interactive API documentation, or check
+<http://localhost:8000/health/live>, which returns `{"status": "ok"}` while the process is up.
+
 ## Development
 
 | Task | Command |
 |---|---|
+| Run the API (auto-reload) | `uv run uvicorn documind.main:create_app --factory --reload` |
 | Lint | `uv run ruff check` |
 | Format | `uv run ruff format` |
 | Check formatting | `uv run ruff format --check` |
