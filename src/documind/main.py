@@ -5,7 +5,9 @@ from fastapi import FastAPI
 
 from documind import __version__
 from documind.core.config import Settings, get_settings
+from documind.core.errors import register_exception_handlers
 from documind.db.session import create_engine, create_session_factory
+from documind.documents.router import router as documents_router
 from documind.health.router import router as health_router
 
 
@@ -26,6 +28,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.engine = engine
     app.state.session_factory = create_session_factory(engine)
+    register_exception_handlers(app)
     app.include_router(health_router)
+    app.include_router(documents_router)
 
     return app

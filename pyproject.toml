@@ -74,7 +74,7 @@ warn_required_dynamic_aliases = true
 # --- pytest + coverage --------------------------------------------------------
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["-ra", "--strict-markers", "--strict-config"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
 markers = [
     "integration: needs the PostgreSQL service from compose.yaml (deselect with -m 'not integration')",
 ]
@@ -82,6 +82,7 @@ markers = [
 [tool.coverage.run]
 source = ["documind"]
 branch = true
+concurrency = ["thread", "greenlet"]
 
 [tool.coverage.report]
 show_missing = true

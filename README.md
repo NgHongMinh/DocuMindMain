@@ -81,6 +81,32 @@ the health endpoints:
 - <http://localhost:8000/health/ready> also checks the database and returns HTTP 503 with
   `"status": "unavailable"` if it cannot be reached.
 
+## API
+
+Interactive documentation is served at `/docs` (Swagger UI) and `/redoc`.
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/v1/documents` | Create a document (metadata only). Returns `201` with a `Location` header. |
+| `GET` | `/api/v1/documents?limit=20` | List documents, newest first. `limit` is 1–100 (default 20). |
+| `GET` | `/api/v1/documents/{id}` | Get one document, or `404` if it does not exist. |
+| `PATCH` | `/api/v1/documents/{id}` | Update `title`, `doc_type` and/or `issued_date`; omitted fields stay unchanged. |
+| `DELETE` | `/api/v1/documents/{id}` | Soft-delete a document (`204`). It then behaves as if it did not exist. |
+| `GET` | `/health/live`, `/health/ready` | Liveness and readiness (database) checks. |
+
+`doc_type` is one of `law`, `decree`, `circular`, `contract`, `other`. `status` and
+`source_format` are read-only: they will be set by file upload and background processing.
+Pagination, filtering and sorting of the list endpoint, and a standard error format, are under
+development.
+
+Example:
+
+```bash
+curl -i -X POST http://localhost:8000/api/v1/documents \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Labour Code", "doc_type": "law", "issued_date": "2019-11-20"}'
+```
+
 ## Development
 
 | Task | Command |
@@ -110,9 +136,9 @@ PostgreSQL enum types in `downgrade()` on its own.
 ```
 .
 ├── src/documind/       # application package
-│   ├── core/           # settings
+│   ├── core/           # settings and application errors
 │   ├── db/             # SQLAlchemy base, engine and session
-│   ├── documents/      # document feature (ORM model so far)
+│   ├── documents/      # document feature: model, schemas, repository, service, router
 │   └── health/         # liveness and readiness endpoints
 ├── migrations/         # Alembic migration environment and versions
 ├── tests/

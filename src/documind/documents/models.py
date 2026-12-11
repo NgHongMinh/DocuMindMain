@@ -1,6 +1,7 @@
 import uuid
 from datetime import date, datetime
 from enum import StrEnum
+from types import MappingProxyType
 
 from sqlalchemy import Date, DateTime, Enum, Index, String, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
@@ -37,6 +38,7 @@ def _enum_values(enum_cls: type[StrEnum]) -> list[str]:
 
 class Document(TimestampMixin, Base):
     __tablename__ = "documents"
+    __mapper_args__ = MappingProxyType({"eager_defaults": True})
 
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid, primary_key=True, default=uuid.uuid4, server_default=func.gen_random_uuid()
